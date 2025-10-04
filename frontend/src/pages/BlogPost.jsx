@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
-import axios from 'axios'
+import api from '../utils/api'
 
 const BlogPost = () => {
   const { slug } = useParams()
@@ -13,7 +13,7 @@ const BlogPost = () => {
   useEffect(() => {
     const fetchPost = async () => {
       try {
-        const response = await axios.get(`/api/posts/${slug}`)
+        const response = await api.get(`/posts/${slug}`)
         setPost(response.data)
       } catch (error) {
         setError('Post not found')

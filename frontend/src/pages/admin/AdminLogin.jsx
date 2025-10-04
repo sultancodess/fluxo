@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
-import axios from 'axios'
+import api from '../../utils/api'
 
 const AdminLogin = () => {
   const [credentials, setCredentials] = useState({
@@ -26,7 +26,7 @@ const AdminLogin = () => {
     setError('')
 
     try {
-      const response = await axios.post('/api/auth/login', credentials)
+      const response = await api.post('/auth/login', credentials)
       localStorage.setItem('token', response.data.token)
       navigate('/admin/dashboard')
     } catch (error) {

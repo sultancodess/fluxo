@@ -7,7 +7,8 @@
     "server": "cd backend && npm run dev",
     "client": "cd frontend && npm run dev",
     "build": "cd frontend && npm run build",
-    "install-deps": "npm install && cd frontend && npm install && cd ../backend && npm install"
+    "install-deps": "npm install && cd frontend && npm install && cd ../backend && npm install",
+    "setup": "node setup.js"
   },
   "devDependencies": {
     "concurrently": "^8.2.2"

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
-import axios from 'axios'
+import api from '../utils/api'
 
 const Blog = () => {
   const [posts, setPosts] = useState([])
@@ -11,8 +11,8 @@ const Blog = () => {
   useEffect(() => {
     const fetchPosts = async () => {
       try {
-        const response = await axios.get('/api/posts')
-        setPosts(response.data)
+        const response = await api.get('/posts')
+        setPosts(response.data.posts || response.data)
       } catch (error) {
         console.error('Error fetching posts:', error)
       } finally {
