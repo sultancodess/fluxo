@@ -7,7 +7,8 @@ export default defineConfig({
   server: {
     port: 3000,
     proxy: {
-      '/api': {
+      // Only proxy actual API calls, not placeholder images
+      '^/api/(?!placeholder).*': {
         target: 'http://localhost:5000',
         changeOrigin: true,
       },

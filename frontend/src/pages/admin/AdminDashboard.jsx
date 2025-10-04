@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
-import axios from 'axios'
+import api from '../../utils/api'
 
 const AdminDashboard = () => {
   const [posts, setPosts] = useState([])
@@ -27,13 +27,13 @@ const AdminDashboard = () => {
       return
     }
 
-    axios.defaults.headers.common['Authorization'] = `Bearer ${token}`
+    // Token is handled by api interceptor
     fetchPosts()
   }, [navigate])
 
   const fetchPosts = async () => {
     try {
-      const response = await axios.get('/api/posts')
+      const response = await api.get('/posts/all')
       setPosts(response.data)
     } catch (error) {
       console.error('Error fetching posts:', error)
@@ -60,9 +60,9 @@ const AdminDashboard = () => {
     e.preventDefault()
     try {
       if (editingPost) {
-        await axios.put(`/api/posts/${editingPost._id}`, formData)
+        await api.put(`/posts/${editingPost._id}`, formData)
       } else {
-        await axios.post('/api/posts', formData)
+        await api.post('/posts', formData)
       }
       
       setFormData({
@@ -91,7 +91,7 @@ const AdminDashboard = () => {
   const handleDelete = async (postId) => {
     if (window.confirm('Are you sure you want to delete this post?')) {
       try {
-        await axios.delete(`/api/posts/${postId}`)
+        await api.delete(`/posts/${postId}`)
         fetchPosts()
       } catch (error) {
         console.error('Error deleting post:', error)
