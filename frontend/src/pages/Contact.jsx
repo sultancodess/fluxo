@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
-import axios from 'axios'
+import api from '../utils/api'
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -27,7 +27,7 @@ const Contact = () => {
     setSubmitStatus(null)
 
     try {
-      await axios.post('/api/contact', formData)
+      await api.post('/contact', formData)
       setSubmitStatus('success')
       setFormData({
         name: '',
